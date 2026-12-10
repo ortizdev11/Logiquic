@@ -10,6 +10,7 @@ export function Header({darkActiv ,modoOscuro}){
     return(
         <>
           <header>
+            <img src="../public/creador_problemas_favicon.svg" alt="logo de logiquic"></img>
             <h2 id="titulo">{ubicacion.replace('/','')}</h2>
             <button 
                     id="botonDarkMode"

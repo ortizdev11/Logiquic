@@ -4,6 +4,12 @@ header{
     padding: 0.65rem;
 } 
 
+header img{
+    width: 2em;
+    height: 2em;
+    margin-right: 0.08em;
+}
+
 #titulo{
     color: var(--estado-informacion);
     transition: color 0.4s ease;
@@ -26,4 +32,10 @@ header{
     width: 100%;
     height: 1px;
     background-color: var(--texto-tenue);
+}
+
+@media (min-width: 768px){
+    header img{
+        display:none
+    }
 }

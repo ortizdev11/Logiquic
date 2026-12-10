@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'corsheaders',
     'Problema',
+    'usuarios'
 ]
 
 MIDDLEWARE = [
@@ -57,6 +58,10 @@ MIDDLEWARE = [
 ]
 
 CORS_ALLOWED_ORIGINS =[
+    'http://localhost:5173',
+]
+
+CSRF_TRUSTED_ORIGINS = [
     'http://localhost:5173',
 ]
 
@@ -138,7 +143,6 @@ CELERY_BEAT_SCHEDULE = {
 
 
 #se congigura la base de datos:
-load_dotenv()
 DATABASES = {
     'default':{
         'ENGINE': 'django.db.backends.mysql',

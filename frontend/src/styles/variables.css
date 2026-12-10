@@ -67,9 +67,9 @@
 [data-theme="dark"] {
 
     /* FONDOS */
-    --fondo-principal: #090B10;
+    --fondo-principal: #000000;
     --fondo-secundario: #10141D;
-    --superficie: #171D29;
+    --superficie: #0f141d;
     --superficie-elevada: #202A3A;
     --tarjeta: #151b27;
 

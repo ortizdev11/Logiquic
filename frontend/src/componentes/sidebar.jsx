@@ -1,12 +1,13 @@
 import "./sidebar.css";
 import { NavLink } from "react-router-dom";
-import { House, Trophy, ChartSpline, RotateCcwClock, Cog } from "lucide-react"
+import { House, Trophy, ChartSpline, RotateCcwClock, Cog, CircleUser } from "lucide-react"
 
 function Sidebar(){
   return(
     <div id="sidebar"> 
       <aside id="container">
         <div id="menu">
+          <img src="../public/creador_problemas_favicon.svg" alt="logo de logiquic"></img>
           <h2>Logiquic</h2>
         </div>
         <nav>
@@ -18,10 +19,10 @@ function Sidebar(){
         </nav>
       </aside>
       <div id="footer">
-        <section id="containerPerfil">
-          <img id="perfil" src="#" alt="foto de Perfil" />
+        <NavLink to="/perfil" id="containerPerfil">
+          <CircleUser />          
           <p> Invitado</p>
-        </section>
+        </NavLink>
         <p>&copy; 2026 Breiner Ortiz</p>
       </div>
     </div>

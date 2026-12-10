@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="55 55 420 420" role="img" aria-labelledby="title desc">
+  <title id="title">Logo de retos de programación</title>
+  <desc id="desc">Símbolo vectorial de programación y generación de retos, sin fondo.</desc>
+  <defs>
+    <linearGradient id="violetBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A855F7"/>
+      <stop offset="1" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="whiteViolet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#312E81"/>
+      <stop offset="1" stop-color="#6D28D9"/>
+    </linearGradient>
+  </defs>
+  <!-- Ventana de código: solo contorno, sin placa de fondo -->
+  <path d="M170 155H342Q370 155 370 183V329Q370 357 342 357H170Q142 357 142 329V183Q142 155 170 155Z"
+        fill="none" stroke="url(#violetBlue)" stroke-width="15" stroke-linejoin="round"/>
+  <path d="M166 199H346" fill="none" stroke="#8B5CF6" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="177" cy="178" r="7" fill="#FB7185"/>
+  <circle cx="202" cy="178" r="7" fill="#FBBF24"/>
+  <circle cx="227" cy="178" r="7" fill="#4ADE80"/>
+  <!-- Código -->
+  <path d="M222 237L190 263L222 289M290 237L322 263L290 289M270 226L242 300"
+        fill="none" stroke="url(#whiteViolet)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tarjeta de reto -->
+  <g transform="rotate(10 350 350)">
+    <rect x="300" y="278" width="132" height="174" rx="20" fill="none" stroke="url(#violetBlue)" stroke-width="12"/>
+    <path d="M356 311Q359 291 378 296Q397 301 387 319Q382 326 369 335M369 350V351"
+          fill="none" stroke="url(#whiteViolet)" stroke-width="11" stroke-linecap="round"/>
+    <path d="M326 379H406M326 400H395M326 421H380" stroke="#64748B" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <!-- Destello -->
+  <path d="M350 75L363 109L397 122L363 135L350 169L337 135L303 122L337 109Z"
+        fill="url(#violetBlue)"/>
+  <path d="M115 285L124 308L147 317L124 326L115 349L106 326L83 317L106 308Z"
+        fill="#8B5CF6"/>
+  <circle cx="414" cy="210" r="7" fill="#38BDF8"/>
+</svg>

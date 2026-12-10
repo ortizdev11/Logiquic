@@ -124,8 +124,12 @@ main {
     }
 
     #menu{
-        display: block;
+        display: flex;
         margin-bottom: 1.5rem;
+    }
+
+    #menu img{
+        display:none
     }
 
     main {
@@ -178,11 +182,23 @@ main {
     }
 
     #containerPerfil{
-        display: block;
-        width:100%;
+        display: flex;
+        align-items: center;
+        padding:2em;
+        gap:0.4em;
+        max-width:100%;
+        height: 4em;
+
         background-color: var(--tarjeta);
         border: var(--borde);
+        border-radius: 12px;
+        margin-bottom: 12px;
         box-shadow: var(--sombra-tarjeta);
+    }
+
+    #containerPerfil svg{
+        width: 12px;
+        height: 12px;
     }
 }
 
@@ -199,8 +215,17 @@ main {
     }
 
     #menu {
-        display: block;
+        display: flex;
+        align-items: center;
+        gap:1px;
+
         margin-bottom: 1.5rem;
+    }
+
+    #menu img{
+        display:block;
+        width: 50px;
+        height: 50px;
     }
 
     #container nav {
@@ -219,6 +244,24 @@ main {
 
     .nav-item span {
         display: inline;
+    }
+
+    #containerPerfil{
+        padding:2em;
+        gap:0.4em;
+        max-width:100%;
+        height: 4em;
+
+        background-color: var(--tarjeta);
+        border: var(--borde);
+        border-radius: 12px;
+        margin-bottom: 12px;
+        box-shadow: var(--sombra-tarjeta);
+    }
+
+    #containerPerfil svg{
+        width:2em;
+        height: 2em;
     }
 }
 

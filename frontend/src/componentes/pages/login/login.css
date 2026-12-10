@@ -1,0 +1,65 @@
+#containerInput{
+    width: 100%;
+    height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#containerInput form{
+    width: 57%;
+    height: 58%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap:12px;
+
+    background: linear-gradient(135deg, var(--superficie-elevada), var(--fondo-principal));
+    border: var(--borde-sutil);
+    box-shadow: var(--sombra-elevada);
+    border-radius: 12px;
+
+    transition: background 0.4s ease,  color 0.4 ease;
+}
+
+.input{
+    width: 239px;
+    height: 41px;
+
+    background-color: color-mix(
+        in srgb,
+        linear-gradient(135deg, var(--superficie-elevada), var(--fondo-principal)) 70%,
+        transparent
+    );
+
+    color: var(--texto-secundario);
+    border-radius: 12px;
+    box-shadow: var(--sombra-elevada);
+    border: 1px solid transparent;
+    padding: 0.6em;
+}
+
+#containerInput form button{
+    width: 150px;
+    height: 30px;
+    
+    background-color: var(--acento-hover);
+    border: var(--borde-sutil);
+    border-radius: 12px;
+    box-shadow: var(--sombra-elevada);
+}
+
+.containerMostrador{
+    display: flex;
+    gap: 12px;
+}
+
+@media (min-width: 1024px){
+    #containerInput form{
+        width: 420px
+    }
+}
