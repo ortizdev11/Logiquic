@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Trophy } from "lucide-react";
+import { Trophy, Swords } from "lucide-react";
 //import Infocard from "../../Infocard.jsx";
 import "./retos.css"
 function Retos(){
@@ -53,8 +53,11 @@ function dificultad(nivel){
    return(
         <>
             <section id="containerIntro">
-                <h2>Nuestros <span>Retos</span></h2>
-                <p>Pon a prueba tus habilidades de programación con diferentes nivel de dificultad.</p>
+                <Swords id="containerLogo"/>
+                <div>
+                    <h2>Nuestros <span>Retos</span></h2>
+                    <p>Pon a prueba tus habilidades de programación con diferentes nivel de dificultad.</p>
+                </div>
             </section>
              <section id="mostradorDeProblemas">
                 {problemas.map((ejercicio)=>{

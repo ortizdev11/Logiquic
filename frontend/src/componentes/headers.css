@@ -1,41 +1,71 @@
-header{
+/* ===== Header · solo escritorio ===== */
+
+header {
+    flex: 0 0 auto;
+    height: 64px;
+    padding: 0 1.5rem;
+
     display: flex;
     align-items: center;
-    padding: 0.65rem;
-} 
-
-header img{
-    width: 2em;
-    height: 2em;
-    margin-right: 0.08em;
+    gap: 0.75rem;
 }
 
-#titulo{
-    color: var(--estado-informacion);
-    transition: color 0.4s ease;
+/* en escritorio el logo ya está en el sidebar */
+header img {
+    display: none;
 }
 
-#botonDarkMode{
-    margin-left: auto;
-    background: transparent;
-    border: transparent;
+/* El título se ve como una línea de terminal: > retos */
+#titulo {
+    font-family: var(--fuente-codigo);
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: lowercase;
     color: var(--texto-principal);
+}
+
+#titulo::before {
+    content: "> ";
+    color: var(--acento-cian);
+}
+
+#botonDarkMode {
+    margin-left: auto;
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+    background-color: var(--superficie);
+    color: var(--texto-secundario);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-md);
     box-shadow: var(--sombra-tarjeta);
-    transition: scale 0.5s ease;
+
+    transition:
+        color 0.25s ease,
+        border-color 0.25s ease,
+        background-color 0.4s ease,
+        transform 0.25s ease;
 }
 
 #botonDarkMode:hover {
-    scale: 1.1;
+    color: var(--acento-texto);
+    border-color: var(--acento-principal);
+    transform: scale(1.06);
 }
 
-#lineaSeparadora{
+#botonDarkMode svg {
+    width: 20px;
+    height: 20px;
+}
+
+#lineaSeparadora {
+    flex: 0 0 1px;
     width: 100%;
-    height: 1px;
-    background-color: var(--texto-tenue);
-}
-
-@media (min-width: 768px){
-    header img{
-        display:none
-    }
+    background-color: var(--borde);
+    transition: background-color 0.4s ease;
 }

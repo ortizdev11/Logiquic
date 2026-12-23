@@ -17,7 +17,7 @@ class Migration(migrations.Migration):
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
                 ('usuario', models.CharField(max_length=15)),
                 ('gmail', models.EmailField(max_length=254, unique=True)),
-                ('contraseña', models.CharField(max_length=128)),
+                ('password', models.CharField(max_length=128)),
             ],
         ),
     ]

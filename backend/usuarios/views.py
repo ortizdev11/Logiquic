@@ -1,177 +1,63 @@
-from django.contrib.auth.models import User
-from django.contrib.auth import authenticate
+from rest_framework.decorators import api_view, authentication_classes, permission_classes
+from rest_framework.permissions import IsAuthenticated
+from rest_framework_simplejwt.authentication import JWTAuthentication
+from django.views.decorators.csrf import csrf_exempt
 from django.http import JsonResponse
-import json
-import string
-import random
-def moduloDeRegistro(usuario, email, contraseña):
-    cliente = User.objects.create_user(
-        username = usuario.strip(),
-        email = email.lower().strip(),
-        password = contraseña.strip()
-    )
-    return cliente
+from .registro import envioDeCuentaNueva
+from .login import envioDeCuenta
+from .tokens import refrescar
+from .creadorCuenta import validacionCodigo
+from .perfil import mostradorDatos
 
-def creadorUsuarioAleatorio():
-    caracteristica = string.ascii_lowercase + string.digits
+"""Sí, es una decisión razonable, con una condición: déjala anotada,
+ no olvidada. Llevas todo el día puliendo, tienes registro y login 
+ funcionando con tokens, y lo que falta es endurecer casos que tu 
+ React no produce.
+ Avanzar a conectar el frontend te va a enseñar más ahora."""
 
-    for _ in range(10):
-
-        usuario = "".join(random.choices(caracteristica, k=9))
-
-        existe = User.objects.filter(
-            username = usuario
-        ).exists()
-
-        if not existe:
-            
-            return usuario
-# Create your views here.
-def creadorCuentas(datos):
-    if datos.get('email') != None and datos.get('contraseña') != None: 
-        if  datos.get('email').strip() != "" and datos.get('contraseña').strip() != "":
-            
-            emailExiste = User.objects.filter(
-                email = datos.get('email').lower().strip(),
-            ).exists()
-
-
-            if datos.get('usuario') == None or  datos.get('usuario').strip() == "":
-            
-                if emailExiste:
-                    
-                    return{
-                        'error':'no se puede crear cuenta.'
-                    }, 400 
-                
-                else: 
-
-                    usuario = creadorUsuarioAleatorio()
-                    if usuario is not None:
-                        cliente = moduloDeRegistro(usuario, datos.get('email'), datos.get('contraseña'))
-                    else:
-                    
-                        return{
-                            "error":"no se puede crear cuenta."
-                        }, 503
-            
-            else:
-                usuarioExiste =  User.objects.filter(
-                                username= datos.get('usuario').strip()
-                            ).exists()
-            
-                if usuarioExiste: 
-
-                    return{
-                        "error":"no se puede crear cuenta."
-                    }, 400
-            
-                else:
-                    if emailExiste:
-
-                        return{
-                             "error":"no se puede crear cuenta."
-                        }, 400
-                    
-                    else:
-                        cliente = moduloDeRegistro(datos.get('usuario'), datos.get('email'), datos.get('contraseña') )
-
-            return {
-                'usuario': cliente.username,
-                'email': cliente.email
-            }, 201
-        
-        else:
-            
-            return{
-            'error':'no se pudo crear la cuenta. Intenta más tarde'
-        }, 400
-
-    else:
-
-        return{
-            'error':'no se pudo crear la cuenta. Intenta más tarde'
-        }, 400
-
-def IngresoCuenta(datos):
-    if datos.get('email' ) != None and datos.get('contraseña') != None:
-        if datos.get('email').strip() != "" and datos.get('contraseña').strip():
-            try:
-
-                cliente = User.objects.get(email = datos.get('email').lower().strip())
-
-                usuario = authenticate(
-                    username = cliente.username,
-                    password = datos.get('contraseña').strip()
-                )
-
-                if usuario != None:
-
-                    return {
-                        'usuario':usuario.username,
-                        'email': usuario.email,
-                    }, 200
-                 
-                else:
-
-                    return {
-                        'error':"credenciales incorrectas"
-                    }, 401
-                 
-            except User.DoesNotExist:
-                
-                return {
-                    "error": "credenciales incorrectas"
-                }, 401 
-        else:
-            
-            return {
-                 "error": "credenciales incorrectas"
-            }, 401
-
-    else:
-        
-        return {
-            "error": "credenciales incorrectas"
-        }, 401
-
+@csrf_exempt
 def login(request):
+    return envioDeCuenta(request)
 
-    if request.method == "POST":
+"""Pendientes que sí son de seguridad
+password sin validar en el servidor. Alguien saltándose React puede registrar una password de 1 carácter, 
+y esa cuenta se adivina en segundos. Django trae validate_password, que aplica las reglas de AUTH_PASSWORD_VALIDATORS, pero create_user no lo llama solo.
+La cookie del refresh. Le falta samesite='Lax', que reduce el riesgo de que otra página use tu cookie sin que lo sepas. 
+Y secure=True cuando publiques con HTTPS, para que la cookie nunca viaje por una conexión sin cifrar.
+@csrf_exempt. Es seguro solo mientras pruebas. Quitarlo es una decisión de seguridad que tomas más adelante.
+Sin límite de intentos en el login. Hoy alguien podría probar miles de passwords contra un email. Se resuelve con
+rate limiting (limitar intentos por minuto). Lo dejaría para cuando ya publiques."""
 
-        try:
-            datos = json.loads(request.body)
-
-        except json.JSONDecodeError:
-            return JsonResponse({
-                'error': 'el cuerpo de la petición no es un JSON válido.'
-            }, status=400)
-
-        cuerpo, codigo = IngresoCuenta(datos)
-        return JsonResponse(cuerpo, status=codigo)
-
-    else:
-        return JsonResponse({
-            'error': 'método no permitido. Usa POST.'
-        }, status=405)
-
-
+@csrf_exempt
 def registro(request):
+    return envioDeCuentaNueva(request)
 
-    if request.method == "POST":
+@csrf_exempt
+def refresh(request):
+   return refrescar(request)
 
-        try:
-            datos = json.loads(request.body)
 
-        except json.JSONDecodeError:
-            return JsonResponse({
-                'error': 'el cuerpo de la petición no es un JSON válido.'
-            }, status=400)
+@csrf_exempt
+def enviarCodigo(request):
+    return 
 
-        cuerpo, codigo = creadorCuentas(datos)
-        return JsonResponse(cuerpo, status=codigo)
+@csrf_exempt
+def verificarCodigo(request):
+    return validacionCodigo(request)
 
-    else:
-        return JsonResponse({
-            'error': 'método no permitido. Usa POST.'
-        }, status=405)
+@api_view(["GET"]) #solo acepta method get si es post 405
+@authentication_classes([JWTAuthentication])# pregunta quién eres si el token es válido es request.user si no devuelve 401
+@permission_classes([IsAuthenticated])# pregunta "¿sé quién eres?". Si eres anónimo, responde 401 y tu función no se ejecuta.
+def enviadorPerfil(request):
+    return mostradorDatos(request)
+
+"""
+Lo que falta en el backend
+1.Endpoint de login. Aún no me has pasado el código.
+2.Endpoint de refresh. Lee la cookie Refresh_Token y devuelve un access token nuevo. Sin esto, cuando el access caduque (a los 5 minutos), el usuario queda fuera.
+3.Endpoint de logout. Borra la cookie.
+4.Verificación del código del correo, con límite de intentos, y que el registro exija el correo verificado.
+5.El IntegrityError del mensaje anterior.
+6.CORS y cookies entre dominios. React y Django corren en puertos distintos (por ejemplo 5173 y 8000), así que el navegador los trata como orígenes diferentes. Para que la cookie viaje, el backend debe permitir ese origen con credenciales (busca django-cors-headers y CORS_ALLOW_CREDENTIALS), y en React cada fetch necesita credentials: "include".
+7.CSRF, que ya te mencioné: si no lo manejas, tus POST darán 403.
+"""

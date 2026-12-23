@@ -1,56 +1,78 @@
+
 #containerInput{
     width: 100%;
-    height: 100vh;
+    height: 100%;   /* toma la altura de su padre (ya sin 100vh) */
 
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-#containerInput form{
-    width: 57%;
-    height: 58%;
+/* ---------- Formularios de login y registro ---------- */
+
+.containerRegistros{
+    width: 35%;
+    min-width: 22rem;
+    min-height: 54%;
+    padding: 1.5rem;
 
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    gap:12px;
+    gap: 12px;
 
     background: linear-gradient(135deg, var(--superficie-elevada), var(--fondo-principal));
     border: var(--borde-sutil);
     box-shadow: var(--sombra-elevada);
-    border-radius: 12px;
+    border-radius: 20px;
 
-    transition: background 0.4s ease,  color 0.4 ease;
+    transition: background 0.4s ease, color 0.4s ease, border 0.4s ease, box-shadow 0.4s ease;
 }
 
 .input{
     width: 239px;
     height: 41px;
+    padding: 0.6em;
 
-    background-color: color-mix(
-        in srgb,
-        linear-gradient(135deg, var(--superficie-elevada), var(--fondo-principal)) 70%,
-        transparent
-    );
-
-    color: var(--texto-secundario);
+    background: linear-gradient(35deg, var(--superficie-elevada) , transparent);
+    color: var(--texto-principal);
+    border: 1px solid transparent;
     border-radius: 12px;
     box-shadow: var(--sombra-elevada);
-    border: 1px solid transparent;
-    padding: 0.6em;
 }
 
-#containerInput form button{
+.botonRegistro{
     width: 150px;
     height: 30px;
-    
+
+    cursor: pointer;
     background-color: var(--acento-hover);
     border: var(--borde-sutil);
     border-radius: 12px;
     box-shadow: var(--sombra-elevada);
+
+    transition: background 0.4s ease, color 0.4s ease, border 0.4s ease, box-shadow 0.4s ease, opacity 0.4s ease;
+}
+
+.botonRegistro:disabled{
+    opacity: 0.55;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.cambiadorFormu{
+    background: transparent;
+    border: transparent;
+    cursor: pointer;
+    color: var(--texto-secundario);
+
+    transition: color 0.4s ease;
+}
+
+.mostraContra{
+    cursor: pointer;
 }
 
 .containerMostrador{
@@ -58,8 +80,94 @@
     gap: 12px;
 }
 
-@media (min-width: 1024px){
-    #containerInput form{
-        width: 420px
-    }
+/* Mensaje de error del backend */
+.mensajeError{
+    max-width: 239px;
+    color: var(--estado-error, #e5484d);
+}
+
+/* ---------- Pantalla del código de verificación ---------- */
+
+#containerVerificado{
+    width: 35%;
+    min-width: 24rem;   /* los 6 cuadros + separaciones ocupan unos 20rem */
+    min-height: 40%;
+    padding: 1.5rem;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.2rem;
+
+    background: linear-gradient(135deg, var(--superficie-elevada), var(--fondo-principal));
+    border: var(--borde-sutil);
+    box-shadow: var(--sombra-elevada);
+    border-radius: 12px;
+
+    transition: background 0.4s ease, color 0.4s ease, border 0.4s ease, box-shadow 0.4s ease;
+}
+
+#inputsVerificados{
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.numeroVerificacion{
+    height: 3rem;
+    width: 2.5rem;
+
+    text-align: center;
+    font-size: 1.3rem;
+
+    background: linear-gradient(35deg, var(--superficie-elevada), var(--fondo-principal));
+    color: var(--texto-principal);
+    border: 1px solid var(--borde);   /* --borde es solo un color, por eso hace falta "1px solid" */
+    border-radius: 12px;
+    box-shadow: var(--sombra-elevada);
+}
+
+/* Chrome, Safari, Edge y Opera: quitar las flechas que suben o bajan el número */
+.numeroVerificacion::-webkit-outer-spin-button,
+.numeroVerificacion::-webkit-inner-spin-button{
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Firefox */
+.numeroVerificacion{
+    -moz-appearance: textfield;
+}
+
+#botonVerificacion{
+    width: 90%;
+    padding: 0.6rem;
+
+    cursor: pointer;
+    background: linear-gradient(135deg, var(--acento-cian) 40%, var(--acento-hover) 60%);
+    color: #F4F7FF;
+    border: var(--borde-sutil);
+    border-radius: 8px;
+    box-shadow: var(--sombra-elevada);
+
+    transition: background 0.4s ease, color 0.4s ease, border 0.4s ease, box-shadow 0.4s ease, opacity 0.4s ease;
+}
+
+#botonVerificacion:disabled{
+    opacity: 0.55;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* ---------- Foco visible (para quien navega con la tecla Tab) ---------- */
+
+.input:focus-visible,
+.numeroVerificacion:focus-visible,
+.botonRegistro:focus-visible,
+.cambiadorFormu:focus-visible,
+.mostraContra:focus-visible,
+#botonVerificacion:focus-visible{
+    outline: 2px solid var(--acento-cian);
+    outline-offset: 2px;
 }

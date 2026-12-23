@@ -14,6 +14,7 @@ from celery.schedules import crontab
 from pathlib import Path
 import os
 from dotenv import load_dotenv
+from datetime import timedelta
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -27,7 +28,7 @@ load_dotenv()
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY") 
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.getenv("DEBUG", "False") == "True"
 
 ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
 
@@ -43,22 +44,26 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'corsheaders',
     'Problema',
-    'usuarios'
+    'usuarios',
+    'rest_framework',
 ]
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'corsheaders.middleware.CorsMiddleware',
-    'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
+    'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
+CORS_ALLOW_CREDENTIALS = True  #aqui se permite guardar el cookie que se genara en el backend
+
 CORS_ALLOWED_ORIGINS =[
     'http://localhost:5173',
+    'http://127.0.0.1:5173',
 ]
 
 CSRF_TRUSTED_ORIGINS = [
@@ -153,3 +158,53 @@ DATABASES = {
         'PORT':'3306',
     }
 }
+
+SIMPLE_JWT ={
+    'ACCESS_TOKEN_LIFETIME': timedelta(minutes= 12),
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=20),
+}
+
+#se configura el logger para ver todo el backend
+LOGGING = {
+    "version": 1, #version del sistema de configuracion
+    "disable_existing_loggers": False, #evita desactivar el logger que exitan
+    
+    # define como se vera el mensaje
+    "formatters": {
+        "estandar": {
+            "format": "{levelname} | {asctime} | {name} | {message}",
+            "style": "{",
+        },
+    },
+
+    #determinarr como mostrar y guardar el mensaje 
+    "handlers": {
+        "consola": {
+            "class": "logging.StreamHandler",
+            "formatter": "estandar",
+        },
+
+        "archivo":{
+            "class": "logging.FileHandler",
+            "filename": BASE_DIR / "backend.log",
+            "formatter": "estandar",
+            }
+    },
+
+    # establece un logger generado en el backend
+    "root": {
+        "handlers": ["consola", "archivo"],
+        "level": "INFO", #establece el nivel minimo que quiere registrar
+    },
+
+    "archivo":{
+        "class": "logging.FileHandler",
+        "filename": BASE_DIR / "backend.log",
+        "formatter": "estandar",
+    }
+}
+
+#-------------------------img---------------------------------
+
+MEDIA_URL = "/media/" # dirección pública desde donde se solicitan las imágenes
+MEDIA_ROOT = BASE_DIR / "media" # ubicación física donde Django almacena los archivos

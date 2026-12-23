@@ -1,29 +1,84 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
-* {
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-html, body, #root {
+html,
+body,
+#root {
     width: 100%;
-    height: 100vh;
+    height: 100dvh;
 }
 
 body {
-    background: var(--fondo-principal);
+    background-color: var(--fondo-principal);
+    /* un resplandor suave de color arriba a la derecha */
+    background-image: radial-gradient(
+        900px 500px at 85% -10%,
+        var(--fondo-resplandor),
+        transparent
+    );
+    background-attachment: fixed;
+
     color: var(--texto-principal);
     font-family: 'Manrope', sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
 
     transition: background-color 0.4s ease, color 0.4s ease;
 }
 
-h1, h2, h3, h4, h5, h6 {
-    font-family: 'Space Grotesk', sans-serif;
+#root {
+    display: flex;
 }
 
-#root {
-    min-height: 100vh;
-    display: flex;
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.01em;
+}
+
+/* Los formularios no heredan la fuente solos, hay que pedírselo */
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+code,
+pre,
+kbd {
+    font-family: var(--fuente-codigo);
+}
+
+::selection {
+    background: color-mix(in srgb, var(--acento-principal) 35%, transparent);
+}
+
+/* Barras de scroll finas y del color del tema */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--borde) transparent;
+}
+
+/* Foco visible para quien navega con teclado */
+:focus-visible {
+    outline: 2px solid var(--acento-cian);
+    outline-offset: 2px;
+}
+
+/* Respeta a quien tiene desactivadas las animaciones en su sistema */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
 }

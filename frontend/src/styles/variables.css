@@ -1,106 +1,142 @@
-
 /* ========================================
-   COLORES SEMÁNTICOS
+   LOGIQUIC · VARIABLES DE DISEÑO
+   Los demás CSS solo usan estas variables (nunca colores sueltos),
+   así cambiar el tema o la paleta se hace únicamente aquí.
+   Nota: --borde y --borde-sutil son SOLO el color. Se usan así:
+   border: 1px solid var(--borde);
 ======================================== */
 
 :root {
-    --color-exito: #22C55E;
-    --color-informacion: #38BDF8;
-    --color-advertencia: #FBBF24;
-    --color-error: #f31010;
+    /* Tipografía de código */
+    --fuente-codigo: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
 
-    --color-principal: #3B82F6;
-    --color-secundario: #A78BFA;
-    --color-acento: #22D3EE;
+    /* Radios de esquina */
+    --radio-sm: 8px;
+    --radio-md: 12px;
+    --radio-lg: 16px;
+
+    /* Nombres antiguos: apuntan a los nuevos para no romper nada */
+    --color-exito: var(--estado-exito);
+    --color-informacion: var(--estado-informacion);
+    --color-advertencia: var(--estado-advertencia);
+    --color-error: var(--estado-error);
+
+    --color-principal: var(--acento-principal);
+    --color-secundario: var(--acento-secundario);
+    --color-acento: var(--acento-cian);
 }
 
 /* ========================================
-   MODO CLARO
+   MODO CLARO (también es el tema por defecto)
 ======================================== */
 
+:root,
 [data-theme="light"] {
+    color-scheme: light;
 
     /* FONDOS */
-    --fondo-principal: #F3F5FA;
-    --fondo-secundario: #E9EDF5;
+    --fondo-principal: #F5F7FB;
+    --fondo-secundario: #ECEFF7;
     --superficie: #FFFFFF;
     --superficie-elevada: #FFFFFF;
     --tarjeta: #FFFFFF;
+    --codigo-fondo: #EEF1F8;
+    --fondo-resplandor: rgba(99, 102, 241, 0.10);
 
-    /* BORDES */
-    --borde: #D8DFEA;
-    --borde-sutil: #E8ECF3;
+    /* BORDES (solo color) */
+    --borde: #D5DBE8;
+    --borde-sutil: #E6EAF3;
 
     /* TEXTOS */
-    --texto-principal: #172033;
-    --texto-secundario: #59677D;
-    --texto-tenue: #8793A6;
+    --texto-principal: #0F172A;
+    --texto-secundario: #475569;
+    --texto-tenue: #64748B;
     --texto-invertido: #FFFFFF;
+    --texto-sobre-acento: #FFFFFF;
 
-    /* COLORES DE MARCA */
-    --acento-principal: #2563EB;
-    --acento-hover: #1D4ED8;
+    /* MARCA */
+    --acento-principal: #4F46E5;
+    --acento-hover: #4338CA;
     --acento-secundario: #7C3AED;
-    --acento-cian: #0891B2;
+    --acento-cian: #0E7490;
+    --acento-texto: #4338CA;
+    --gradiente-acento: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
 
     /* ESTADOS */
+    --estado-exito: #059669;
+    --estado-error: #DC2626;
+    --estado-advertencia: #B45309;
+    --estado-informacion: #0369A1;
 
     /* EFECTOS */
-    --sombra-tarjeta: 0 2px 8px rgba(23, 32, 51, 0.06);
-    --sombra-elevada: 0 8px 24px rgba(23, 32, 51, 0.10);
-    --navlink-texto: #59677D;
-    --navlink-fondo-hover: #E5ECF8;
-    --navlink-texto-hover: #2563EB;
+    --sombra-tarjeta: 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 12px rgba(15, 23, 42, 0.06);
+    --sombra-elevada: 0 12px 32px rgba(15, 23, 42, 0.12);
+    --sombra-acento: 0 8px 20px rgba(79, 70, 229, 0.28);
 
-    --navlink-texto-activo: #DBEAFE;
-    --navlink-fondo-activo: #1D4ED8;
+    /* NAVEGACIÓN */
+    --navlink-texto: #475569;
+    --navlink-fondo-hover: #EEF0FB;
+    --navlink-texto-hover: #4338CA;
+    --navlink-fondo-activo: #E0E7FF;
+    --navlink-texto-activo: #3730A3;
+    --navlink-borde-activo: #C7D2FE;
 
-    --navlink-borde-activo: #2563EB;
-
-    --trofeo-color:#B8860B;
+    --trofeo-color: #CA8A04;
 }
 
 /* ========================================
-   MODO OSCURO
+   MODO OSCURO (debe ir después del claro)
 ======================================== */
 
 [data-theme="dark"] {
+    color-scheme: dark;
 
     /* FONDOS */
-    --fondo-principal: #000000;
-    --fondo-secundario: #10141D;
-    --superficie: #0f141d;
-    --superficie-elevada: #202A3A;
-    --tarjeta: #151b27;
+    --fondo-principal: #0B0F19;
+    --fondo-secundario: #0F1523;
+    --superficie: #121929;
+    --superficie-elevada: #1A2236;
+    --tarjeta: #141B2D;
+    --codigo-fondo: #0D1322;
+    --fondo-resplandor: rgba(99, 102, 241, 0.16);
 
-    /* BORDES */
-    --borde: #303B4D;
-    --borde-sutil: #252E3D;
+    /* BORDES (solo color) */
+    --borde: #2A3550;
+    --borde-sutil: #1E2740;
 
     /* TEXTOS */
-    --texto-principal: #F4F7FF;
-    --texto-secundario: #A3AEC2;
-    --texto-tenue: #748198;
-    --texto-invertido: #090B10;
+    --texto-principal: #E8ECF8;
+    --texto-secundario: #A5B0C8;
+    --texto-tenue: #7B87A3;
+    --texto-invertido: #0B0F19;
+    --texto-sobre-acento: #FFFFFF;
 
-    /* COLORES DE MARCA */
-    --acento-principal: #3B82F6;
-    --acento-hover: #2563EB;
+    /* MARCA */
+    --acento-principal: #6366F1;
+    --acento-hover: #7C80F5;
     --acento-secundario: #A78BFA;
     --acento-cian: #22D3EE;
+    --acento-texto: #A5B4FC;
+    --gradiente-acento: linear-gradient(135deg, #6366F1 0%, #7C3AED 100%);
+
+    /* ESTADOS */
+    --estado-exito: #34D399;
+    --estado-error: #F87171;
+    --estado-advertencia: #FBBF24;
+    --estado-informacion: #38BDF8;
 
     /* EFECTOS */
-    --sombra-tarjeta: 0 2px 8px rgba(0, 0, 0, 0.20);
-    --sombra-elevada: 0 8px 24px rgba(0, 0, 0, 0.35);
-    
-    --navlink-texto: #A3AEC2;
-    --navlink-fondo-hover: #202A3A;
-    --navlink-texto-hover: #F4F7FF;
+    --sombra-tarjeta: 0 1px 2px rgba(0, 0, 0, 0.40), 0 4px 14px rgba(0, 0, 0, 0.25);
+    --sombra-elevada: 0 16px 40px rgba(0, 0, 0, 0.50);
+    --sombra-acento: 0 8px 24px rgba(99, 102, 241, 0.35);
 
-    --navlink-fondo-activo: #1E3A5F;
-    --navlink-texto-activo: #60A5FA;
+    /* NAVEGACIÓN */
+    --navlink-texto: #A5B0C8;
+    --navlink-fondo-hover: rgba(148, 163, 184, 0.10);
+    --navlink-texto-hover: #E8ECF8;
+    --navlink-fondo-activo: rgba(99, 102, 241, 0.16);
+    --navlink-texto-activo: #C7D2FE;
+    --navlink-borde-activo: rgba(129, 140, 248, 0.35);
 
-    --navlink-borde-activo: #3B82F6;
-
-    --trofeo-color:#FFD700;
+    --trofeo-color: #FBBF24;
 }

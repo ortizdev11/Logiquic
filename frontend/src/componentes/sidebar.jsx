@@ -19,7 +19,7 @@ function Sidebar(){
         </nav>
       </aside>
       <div id="footer">
-        <NavLink to="/perfil" id="containerPerfil">
+        <NavLink to="/perfil" id="userProfile">
           <CircleUser />          
           <p> Invitado</p>
         </NavLink>
