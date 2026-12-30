@@ -1,0 +1,37 @@
+#containerMostrador{
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+
+    gap: 0.8rem;
+    height:40%;
+    width:100%;
+    padding: 0.8rem;
+
+}
+
+#intro-section{
+    width: 36%;
+    height: 100%;
+    padding: 0.4em;
+
+    border-radius: 12px;
+
+    background: var(--tarjeta);
+    border: 1px solid var(--borde);
+    box-shadow: var(--sombra-tarjeta);
+}
+
+#intro-section h2{
+    text-align: center;
+    margin-bottom: 0.8rem;
+}
+
+#intro-section p{
+    margin-left: 0.8rem;
+}
+
+#containerMostrador > div:last-child {
+    flex: 1;
+    min-width: 0;
+}

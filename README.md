@@ -5,12 +5,11 @@ esta es una web creador de ejercicios para practicar tu lógica y resolucion de 
 
 ## Tecnologías utilizadas:
 
-- Python(backend)
-- JavaScript( frontend)
-- React(componenetes reutilizables)
-- Html(lenguaje de marcado)
-- Css(cascada)
-- MySql (base de datos)
+- Backend: Django REST con JWT, Redis, Celery y MySQL.
+- Frontend: React 19 + Vite.
+- Usa Gemini para generar ejercicios periódicamente.
+- Envía códigos de verificación y alertas de inicio de sesión por SMTP.
+- HTML y CSS.
 
 ## como usarla:
 

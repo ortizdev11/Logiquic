@@ -1,5 +1,6 @@
 from .models import Problemas
 from django.http import JsonResponse
+from .ejecutor.services import ejecucion
 def enviadorProblemas(request):
     if request.method == "GET":
          
@@ -16,3 +17,6 @@ def enviadorProblemas(request):
                 "error": "HUbo un problema en el servidor. Intenta más tarde."
             }, status = 405
         )
+
+def solucionProblema(request):
+    return ejecucion(request)

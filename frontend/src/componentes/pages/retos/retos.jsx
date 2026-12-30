@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
 import { Trophy, Swords } from "lucide-react";
+import { NavLink } from "react-router-dom";
 //import Infocard from "../../Infocard.jsx";
 import "./retos.css"
-function Retos(){
+function Retos({ setEjercicios }){
 
     const [problemas, actualizacion] = useState([]);
  
@@ -62,15 +63,14 @@ function dificultad(nivel){
              <section id="mostradorDeProblemas">
                 {problemas.map((ejercicio)=>{
                     return(
-                        <section className="containerDificult">
-
+                        <section key={ejercicio.id} className="containerDificult">
                             <div>
                                 <p >{dificultad(ejercicio.dificultad)}</p>
                                 <p className={ejercicio.completada ? "Completada" : "Pendiente"}>{ejercicio.completada ? "Completada" : "Pendiente"}</p>
                             </div>
                             <h4>{ejercicio.contenido.titulo}</h4>
-                            <p id="concepto">{ejercicio.contenido.concepto}</p>
-                            <button >Comenzar</button>
+                            <p id="concepto">{ejercicio.contenido.descripcion}</p>
+                            <NavLink to="/terminal" id="botonComenzar" onClick={()=>{setEjercicios(ejercicio)}}> comenzar</NavLink>
                         </section>
                     )
              })}

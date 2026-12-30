@@ -1,0 +1,198 @@
+
+# ** mejoras pendientes del generador de problemas **
+
+Mejoras futuras
+
+## **1. Validación de los ejercicios generados por Gemini**
+
+Actualmente ya compruebas varios aspectos, pero puedes fortalecerlos.
+
+| Mejora pendiente                                           | ¿Para qué sirve?                                       |
+| ---------------------------------------------------------- | ------------------------------------------------------ |
+| Validar que no existan ejercicios duplicados               | Evitar problemas repetidos.                            |
+| Validar la longitud de los textos                          | Evitar enunciados demasiado cortos o largos.           |
+| Validar que los casos respeten las restricciones           | Evitar entradas inválidas.                             |
+| Validar que la solución corresponda al enunciado           | Evitar soluciones de otro problema.                    |
+| Validar que los casos sean suficientes                     | Detectar errores que los casos actuales no revelan.    |
+| Validar caracteres y formatos inesperados                  | Evitar datos mal formados.                             |
+| Validar que cada dificultad tenga el nivel correspondiente | Evitar ejercicios fáciles clasificados como difíciles. |
+| Validar que no existan claves adicionales o faltantes      | Mantener una estructura JSON consistente.              |
+
+**Una mejora especialmente importante:** separar las restricciones escritas para el estudiante de las reglas estructuradas para Python.
+
+Por ejemplo:
+
+```json
+{
+    "restricciones": "Los números deben estar entre 1 y 100.",
+    "reglas": {
+        "valor_minimo": 1,
+        "valor_maximo": 100
+    }
+}
+```
+
+Este es solo un ejemplo de esquema. Las reglas tendrán que adaptarse al tipo de ejercicio.
+
+## **2. Mejorar la comunicación con Judge0**
+
+Tu sistema ya ejecuta las soluciones de referencia, pero hay varias mejoras posibles.
+
+| Mejora pendiente                           | ¿Para qué sirve?                                             |
+| ------------------------------------------ | ------------------------------------------------------------ |
+| Implementar tiempo máximo de ejecución     | Evitar programas que se queden ejecutándose indefinidamente. |
+| Limitar memoria                            | Evitar consumo excesivo de recursos.                         |
+| Manejar errores de compilación y ejecución | Identificar mejor por qué falla una solución.                |
+| Manejar respuestas incompletas de Judge0   | Evitar errores cuando la API no devuelve todos los datos.    |
+| Implementar reintentos controlados         | Recuperarse de fallos temporales.                            |
+| Reducir llamadas innecesarias              | Mejorar velocidad y consumo de API.                          |
+| Registrar estadísticas de ejecución        | Conocer cuánto tarda cada ejercicio.                         |
+
+## **3. Mejorar el proceso de generación**
+
+Actualmente Gemini genera los nueve ejercicios en una solicitud.
+
+Más adelante puedes implementar:
+
+- Generación individual por dificultad.
+- Regeneración de un ejercicio cuando solamente uno falla.
+- Segundo intento de validación para ejercicios rechazados.
+- Control de versiones de prompts.
+- Registro de respuestas originales de Gemini para depuración.
+- Control de costos y consumo de solicitudes.
+- Detección de respuestas incompletas o interrumpidas.
+- Validación de coherencia entre título, concepto, descripción, restricciones, solución y casos.
+
+## **4. Mejorar Celery y las tareas programadas**
+
+Tu proyecto utiliza Celery para generar ejercicios automáticamente.
+
+Más adelante:
+
+| Mejora                       | Utilidad                                                 |
+| ---------------------------- | -------------------------------------------------------- |
+| Monitoreo de tareas          | Saber cuáles están pendientes, ejecutándose o fallidas.  |
+| Control de tareas duplicadas | Evitar generar los mismos ejercicios dos veces.          |
+| Registro de resultados       | Saber qué ocurrió en cada generación.                    |
+| Alertas de fallos            | Detectar cuando una generación no termina correctamente. |
+| Reintentos inteligentes      | Diferenciar errores temporales de errores permanentes.   |
+| Control de concurrencia      | Evitar demasiadas solicitudes simultáneas.               |
+| Limpieza de tareas antiguas  | Mantener organizado el sistema.                          |
+
+## **5. Mejorar el almacenamiento en MySQL**
+
+Tu sistema guarda los ejercicios en la base de datos. Más adelante puedes mejorar su administración.
+
+- Evitar duplicados en la base de datos.
+- Registrar fecha de generación.
+- Registrar versión del prompt utilizado.
+- Guardar el estado de validación del ejercicio.
+- Registrar resultados de las pruebas.
+- Implementar índices para consultas frecuentes.
+- Diseñar relaciones entre ejercicios, usuarios y progreso.
+- Crear mecanismos de respaldo de la información.
+
+## **6. Mejorar la arquitectura del código**
+
+Esto es especialmente importante cuando el proyecto crezca.
+
+- Separar generación, validación, ejecución y almacenamiento.
+- Crear módulos de validación independientes.
+- Centralizar la comunicación con Judge0.
+- Centralizar el manejo de excepciones.
+- Utilizar configuraciones mediante variables de entorno.
+- Evitar código duplicado.
+- Añadir documentación de funciones y módulos.
+- Utilizar tipado de Python (`type hints`).
+- Implementar pruebas unitarias e integración.
+
+## **7. Seguridad y protección**
+
+Antes de permitir que otras personas utilicen la plataforma, debes fortalecer estos aspectos:
+
+- No exponer claves de Gemini ni credenciales.
+- Proteger los endpoints de Django.
+- Validar todos los datos enviados desde React.
+- Controlar solicitudes excesivas.
+- Limitar el tamaño del código enviado a Judge0.
+- Evitar ejecutar código de usuarios directamente en tu servidor.
+- Mantener las dependencias actualizadas.
+- Configurar correctamente CORS, CSRF y cookies.
+- Configurar HTTPS en producción.
+
+## **8. Pruebas automatizadas**
+
+Esta será una etapa importante para comprobar que tus cambios no rompan lo que ya funciona.
+
+- Pruebas de `validarEjercicio()`.
+- Pruebas de `guardar_ejercicios()`.
+- Pruebas de respuestas incorrectas de Gemini.
+- Pruebas de errores de Judge0.
+- Pruebas de reintentos de Celery.
+- Pruebas de integración entre Django, Redis y MySQL.
+- Pruebas de endpoints.
+- Pruebas de carga cuando haya más usuarios.
+
+# **Orden recomendado para desarrollar Logiquic**
+
+No tienes que completar todas las mejoras anteriores de inmediato. Este sería mi orden:
+
+## **Fase 1. Producto funcional**
+
+Prioridad actual
+
+- Generar los 9 ejercicios.
+- Validarlos con Judge0.
+- Guardarlos correctamente en MySQL.
+- Mostrar los ejercicios en React.
+- Permitir consultar los ejercicios desde Django.
+
+## **Fase 2. Sistema de ejecución**
+
+Siguiente etapa
+
+- Recibir código escrito por el usuario.
+- Ejecutarlo mediante Judge0.
+- Comparar la salida con los casos de prueba.
+- Mostrar errores y resultados.
+- Guardar los intentos del usuario.
+
+## **Fase 3. Mejoras del generador**
+
+- Validación estructurada de restricciones.
+- Detección de ejercicios duplicados.
+- Validación semántica.
+- Regeneración de ejercicios fallidos.
+- Mejorar los casos de prueba.
+
+## **Fase 4. Calidad y arquitectura**
+
+- Pruebas automatizadas.
+- Mejorar manejo de excepciones.
+- Monitoreo de Celery.
+- Optimizar consultas y llamadas externas.
+- Separar responsabilidades en módulos.
+
+## **Fase 5. Producción**
+
+- Seguridad de Django.
+- Despliegue de backend y frontend.
+- Configurar Redis y MySQL en producción.
+- Monitoreo de errores.
+- Copias de seguridad.
+- Pruebas con usuarios reales.
+
+## **Mi recomendación final**
+
+Hay algo que quiero que tengas claro: **no confundas una mejora pendiente con un error que impide utilizar el sistema.**
+
+Por ejemplo:
+
+- Que todavía no detectes duplicados es una mejora pendiente.
+- Que Gemini no devuelva los nueve ejercicios y tu código intente guardarlos igualmente sería un problema.
+- Que no valides todas las restricciones es una limitación conocida.
+- Que no detectes una solución que ni siquiera puede ejecutarse sería un fallo importante.
+
+Tu objetivo inmediato debería ser terminar la primera versión funcional de Logiquic.
+
+Conserva esta hoja de ruta como referencia. Cuando lleguemos a cada etapa, podremos revisar qué sigue pendiente y qué ya quedó implementado.

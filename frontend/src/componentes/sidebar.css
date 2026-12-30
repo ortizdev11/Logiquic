@@ -1,20 +1,65 @@
-/* ===== Sidebar · solo escritorio =====
-   La estructura (#app-layout y main) está en app.css */
+/* ===== Sidebar · solo escritorio ===== */
 
 #sidebar {
-    flex: 0 0 clamp(220px, 18vw, 270px);
+    flex: 0 0 auto;
+    width: clamp(220px, 18vw, 270px);
+    min-width: 0;
     height: 100%;
     padding: 1.25rem 1rem;
+    box-sizing: border-box;
 
     display: flex;
     flex-direction: column;
     overflow-y: auto;
+    overflow-x: hidden;
 
     background-color: var(--superficie);
     color: var(--texto-principal);
     border-right: 1px solid var(--borde);
 
-    transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease;
+    transition:
+        width 0.3s ease,
+        padding 0.3s ease,
+        background-color 0.4s ease,
+        border-color 0.4s ease,
+        color 0.4s ease;
+}
+
+#sidebar.sidebarExpandido {
+    width: clamp(220px, 18vw, 270px);
+}
+
+#sidebar.sidebarReducido {
+    width: 75px;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+}
+
+/* Centrar elementos cuando está reducido */
+
+#sidebar.sidebarReducido #menu,
+#sidebar.sidebarReducido nav,
+#sidebar.sidebarReducido #footer {
+    align-items: center;
+}
+
+#sidebar.sidebarReducido #menu {
+    justify-content: center;
+}
+
+#sidebar.sidebarReducido #menu section {
+    display: none;
+}
+
+#sidebar.sidebarReducido .nav-item {
+    justify-content: center;
+    padding: 12px;
+}
+
+#sidebar.sidebarReducido #userProfile {
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
 }
 
 /* ---------- Logo ---------- */
@@ -22,9 +67,17 @@
 #menu {
     display: flex;
     align-items: center;
+    justify-content: space-around;
     gap: 0.65rem;
     padding: 0 0.5rem;
     margin-bottom: 1.75rem;
+}
+
+#menu section{
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0 0.5rem;
 }
 
 #menu img {
@@ -39,6 +92,30 @@
 }
 
 /* ---------- Navegación ---------- */
+#menu button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+    padding: 12px;
+
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+
+    color: var(--texto-principal);
+    cursor: pointer;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease;
+}
+
+#menu button:hover {
+    background-color: var(--navlink-fondo-hover);
+    color: var(--navlink-texto-hover);
+}
 
 #container {
     width: 100%;
@@ -80,9 +157,8 @@
     height: 22px;
 }
 
-.nav-item span {
-    overflow: hidden;
-    text-overflow: ellipsis;
+#sidebar.sidebarReducido .nav-item span {
+    display: none;
 }
 
 .nav-item:hover {

@@ -1,24 +1,7 @@
 import './perfil.css'
 import Cargador from '../loader/cargador.jsx'
-import { useState, useEffect} from 'react'
-function MostradorPerfil({ acceso }){
-    const [datos, setDatos] = useState('')
-
-    useEffect(() => {
-        async function pedirDatos(){
-            const respuesta = await fetch('http://127.0.0.1:8000/perfil/',{
-                method: "GET",
-                headers: {Authorization:`Bearer ${acceso}`},
-            });
-
-            if(respuesta.ok){
-                const cliente = await respuesta.json();
-                setDatos(cliente.cuenta)
-            }
-        }
-
-        pedirDatos()
-    } , [acceso])
+//import { useState, useEffect} from 'react'
+function MostradorPerfil({ datos }){
     
     if (!datos) return <Cargador />
     return(

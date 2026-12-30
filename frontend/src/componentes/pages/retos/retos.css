@@ -72,9 +72,11 @@
     margin: 0.5em 0.8em;
 }
 
-.containerDificult button{
-    width:100px;
-    height:30px;
+#botonComenzar{
+
+    padding: 0.5rem 0.5rem;
+
+    text-decoration: none;
 
     margin: 0.5em 0.8em;
     border-radius: 0.5em;

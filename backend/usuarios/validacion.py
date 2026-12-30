@@ -146,12 +146,48 @@ def verificadorEmail(correo):
               'error': 'hubo un error en servidor. Intenta más tarde '
           }, status = 503)
 
-    mensaje = MIMEText(
-        f"""Tu código de 6 dígitos es: {codigo}.\n\nUsa este código para verficar que {correo_destino} si existe.\n\n\
-        Ingresa este código únicamente en una aplicación o sitio web oficial. Nunca lo compartas con nadie. 
-        Si lo haces, es posible que otras personas obtengan acceso no autorizado
-        a tu cuenta"""
-    )
+    text = f"""Tu código de 6 dígitos es: {codigo}.\n\nUsa este código para verficar que {correo_destino} si existe.\n\n\
+            Ingresa este código únicamente en una aplicación o sitio web oficial. Nunca lo compartas con nadie. 
+            Si lo haces, es posible que otras personas obtengan acceso no autorizado
+            a tu cuenta"""
+
+    html = f"""
+            <html>
+                <body>
+                    <table width="100%" cellpadding="0" cellspacing="0">
+                        <tr>
+                            <td>
+                                <h1>¡Ya estas cerca!</h1>
+                                <p>confirma tu cuenta poniendo este codigo</p>
+                            </td>
+                        </tr>
+    
+    
+                        <tr>
+                            <td>
+                                < style = "
+                            border-radius:8%;
+                            border: transparente;
+                            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+                            padding: 0.8rem;"
+                                input type="text" value={codigo} readonly/>
+                            </td>
+                        </tr>
+    
+                        <tr>
+                            <td>
+                                <p>Si alguien solicita este código no compartas este códigocon nadie. Es posible que esten intentando hackear tu cuenta.</p>
+                            </td>
+                        </tr>
+                    </table>
+                    <h5>Logiquic</h5>
+                </body>
+            </html>"""
+     
+    mensaje = MIMEMultipart("alternative")
+        
+    mensaje.attach(MIMEText(text, 'plain', 'utf-8'))
+    mensaje.attach(MIMEText(html, 'html', 'utf-8'))
 
     mensaje["Subject"] = "Verificación de Logiquic"
     mensaje["From"] = correo_emisor

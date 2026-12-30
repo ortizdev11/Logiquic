@@ -8,6 +8,7 @@ header {
     display: flex;
     align-items: center;
     gap: 0.75rem;
+    position: relative;
 }
 
 /* en escritorio el logo ya está en el sidebar */
@@ -29,11 +30,111 @@ header img {
     color: var(--acento-cian);
 }
 
-#botonDarkMode {
+header div{
     margin-left: auto;
+    display: flex;
+    gap:1rem;
+    align-items: center;
+    justify-content: center;
+}
+
+/*aqui se modifica el  botton de ejecutar codigo*/
+#botonEjecutor{
+    background-color: #22D3EE;
+    color: #ffff;
+    box-shadow: var(--sombra-tarjeta);
+    border: 1px solid transparent;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    height: 2.6rem;
+    width: 2.6rem;
+    border-radius: 12px;
+
+    transition: box-shadow 0.25s ease-in, transform 0.25s ease-in;
+}
+
+#botonEjecutor:hover{
+    box-shadow: var(--sombra-acento);
+    transform: scale(1.1);
+}
+
+#menuDesplegable {
+    position: relative;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+}
+
+#containerLenguaje {
+    position: absolute;
+    top: 100%;
+    left: 0;
+
+    width: 150px;
+    min-height: 7rem;
+    z-index: 100;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--tarjeta);
+    cursor: pointer;
+    box-shadow: var(--sombra-tarjeta);
+    border: 1px solid var(--borde-sutil);
+
+    padding: 1rem;
+    border-radius: 12px;
+    list-style: none;
+
+    animation: aparecerMenu 0.25s ease-in-out;
+    transition: background 0.25s ease, box-shadow 0.25s ease, border 0.25s ease;
+}
+
+@keyframes aparecerMenu {
+    0%{
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    50%{
+        opacity: 0.5;
+    }
+    100%{
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+}
+
+#containerLenguaje li{
+    padding: 0.3rem;
+
+    border-radius: 10px;
+    
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+#containerLenguaje li:hover{   
+    background-color: var(--navlink-fondo-hover);
+    color: var(--acento-principal);
+}
+
+.botonActivo{
+    color: var(--acento-principal);
+    box-shadow: var(--sombra-tarjeta);
+}
+
+#botonDarkMode {
+    
     width: 40px;
     height: 40px;
-
+   
     display: flex;
     align-items: center;
     justify-content: center;

@@ -7,6 +7,8 @@ from django.conf import settings
 class Problemas(models.Model):
     dificultad = models.CharField(max_length=20)
     contenido = models.JSONField()
+    referenciaPython = models.TextField(default="")
+    salidaTerminal = models.JSONField(default=list)
     creado = models.DateField(auto_now_add=True)
 
 class ProgresoUsuario(models.Model):
@@ -24,10 +26,10 @@ class ProgresoUsuario(models.Model):
     completada = models.BooleanField(default=False)
 
 #aqui evicta muchos progresos de un solo usuario
-class Meta:
-    constraints = [
-        models.UniqueConstraint(
-            fields=["usuario", "problema"],
-            name="progreso_unico_por_usuario"
-        )
-    ]
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["usuario", "problema"],
+                name ="progreso_unico_por_usuario"
+            )
+        ]

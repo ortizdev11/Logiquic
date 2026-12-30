@@ -139,10 +139,14 @@ MAILERS = {
 CELERY_BROKER_URL = "redis://localhost:6379/0"
 CELERY_TIMEZONE = "America/Bogota"
 
+CELERY_IMPORTS = (
+    "Problema.generador.tasks",
+)
+
 CELERY_BEAT_SCHEDULE = {
     "ejecutor_de_problemas":{
-        "task": 'Problema.tasks.creadorDeProblemas',
-        "schedule": crontab(hour=13, minute=00),
+        "task": 'Problema.generador.tasks.creadorDeProblemas',
+        "schedule": crontab(hour=3, minute=25),
     }
     }
 
